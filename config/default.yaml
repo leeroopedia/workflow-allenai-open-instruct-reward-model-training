@@ -1,0 +1,49 @@
+# Reward Model Training - Default Configuration
+# Based on the Tulu 3 reward modeling recipe from Allen AI's Open Instruct
+
+# Model
+model:
+  model_name_or_path: "allenai/Llama-3.1-Tulu-3-8B-SFT"
+  model_revision: "main"
+  gradient_checkpointing: true
+
+# Tokenizer
+tokenizer:
+  tokenizer_name_or_path: null  # defaults to model_name_or_path
+  tokenizer_revision: null      # defaults to model_revision
+  use_slow_tokenizer: false
+
+# Dataset
+dataset:
+  train_mixer_list:
+    - "allenai/llama-3.1-tulu-3-8b-preference-mixture"
+    - "1.0"
+  eval_mixer_list: []
+  max_token_length: 4096
+  max_prompt_token_length: 2048
+
+# Training
+training:
+  num_train_epochs: 1
+  per_device_train_batch_size: 4
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 3.0e-6
+  lr_scheduler_type: "linear"
+  warmup_steps: 0
+  seed: 8
+  num_evals: 3
+
+# Output
+output:
+  output_dir: "output"
+  push_to_hub: false
+  hf_repo_id: null
+  hf_repo_revision: null
+
+# Tracking
+tracking:
+  with_tracking: false
+  wandb_project: "reward_model_training"
+  wandb_entity: null
+  exp_name: "reward_model"
